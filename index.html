@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Java for Beginners: Notes and Practice</title>
+<meta name="claude:search" content="A Java course site for BCA and beginner students. Six sections: beginner lessons, object-oriented programming, student programs, interview questions, revision notes and lab practicals. Built from class slides on arrays, classes, scanner input and method overloading.">
+<style>
+:root{--bg:#f4f6f3;--panel:#e8ede6;--ink:#17222c;--mute:#55636f;--line:#cbd5c9;--accent:#b4461e;--codebg:#14202b;--codeink:#e6edf3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#10181f;--panel:#18232d;--ink:#e8eef2;--mute:#9aa8b3;--line:#2a3846;--accent:#f08a5d;--codebg:#0a1118}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#10181f;--panel:#18232d;--ink:#e8eef2;--mute:#9aa8b3;--line:#2a3846;--accent:#f08a5d;--codebg:#0a1118}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Charter,"Iowan Old Style",Georgia,serif}
+header{background:var(--panel);border-bottom:1px solid var(--line);padding:16px 20px 0}
+header h1{font-size:22px;margin:0 0 10px}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tabs a{white-space:nowrap;padding:9px 14px;color:var(--ink);text-decoration:none;font-size:16px;border-bottom:3px solid transparent}
+.tabs a[aria-current="true"]{border-color:var(--accent);font-weight:700}
+.wrap{display:grid;grid-template-columns:240px minmax(0,1fr)}
+nav{padding:22px 16px;border-right:1px solid var(--line)}
+nav a{display:block;padding:7px 10px;margin:2px 0;border-radius:6px;color:var(--ink);text-decoration:none;font-size:16px;line-height:1.3}
+nav a:hover{background:var(--panel)}nav a[aria-current="page"]{background:var(--ink);color:var(--bg)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{padding:36px 40px 80px;max-width:800px}
+h2{font-size:34px;line-height:1.15;margin:0 0 18px}
+p{margin:0 0 14px;max-width:66ch}
+code{font:15px ui-monospace,Menlo,Consolas,monospace;background:var(--panel);padding:1px 5px;border-radius:4px}
+pre{background:var(--codebg);color:var(--codeink);padding:16px 18px;border-radius:8px;overflow-x:auto;margin:0 0 8px;font:14.5px/1.55 ui-monospace,Menlo,Consolas,monospace}
+.out{border-left:4px solid var(--accent);padding:6px 14px;margin:0 0 20px;font:14.5px ui-monospace,Menlo,Consolas,monospace;color:var(--mute);background:var(--panel);white-space:pre}
+.tw{overflow-x:auto;margin:0 0 16px}table{border-collapse:collapse;font-size:16px}th,td{border:1px solid var(--line);padding:6px 12px;text-align:left}th{background:var(--panel)}
+details{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:0 0 10px}summary{cursor:pointer;font-weight:700}details p{margin:10px 0 0}
+.lab{margin:18px 0 6px;font-weight:700}
+@media (max-width:760px){.wrap{display:block}nav{border-right:0;border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:10px}nav a{white-space:nowrap;margin:0}main{padding:24px 18px 60px}h2{font-size:28px}}
+</style>
+</head>
+<body>
+<header><h1>Java for Beginners: Notes and Practice</h1><div class="tabs" id="tabs"></div></header>
+<div class="wrap"><nav id="nav" aria-label="Topics"></nav><main id="main" tabindex="-1"></main></div>
+<script>
+var S=[
+{n:"Java for Beginners",i:[
+{id:"intro",t:"What is Java?",b:["Java is a high-level, general-purpose language released in 1995 by Sun Microsystems (James Gosling’s team, first called Oak). Oracle and the OpenJDK community now maintain it. It is used for Android apps, banking systems, enterprise software and web back ends.","You already know loops, functions and variables from C++ or Python. In Java the logic is the same. The syntax and the way programs run are what change.","<b>Write Once, Run Anywhere.</b> Java source is compiled to <b>bytecode</b>, and a Java Virtual Machine (JVM) on each platform runs that bytecode. The JVM is platform specific. The bytecode is not.","Features: simple, object-oriented, platform independent, secure, robust (exceptions and automatic memory management), multithreaded, portable.","Tools: a text editor (Notepad++ or an IDE such as Eclipse, IntelliJ, NetBeans), the JDK (compiler and tools) and a command prompt."],c:"javac Hello.java   // source -> Hello.class (bytecode)\njava Hello         // JVM runs the bytecode"},
+{id:"hello",t:"Your first program",b:["Save this as <code>Hello.java</code>. A file with a public class must use the class name as its file name.","<code>public</code> lets the launcher call it. <code>static</code> means no object is needed. <code>void</code> means nothing is returned. <code>main</code> is the entry point. <code>String[] args</code> holds command-line arguments.","<code>print</code> stays on the line. <code>println</code> moves to a new line."],c:'class Hello {\n    public static void main(String[] args) {\n        System.out.print("Hello ");\n        System.out.println("World");\n    }\n}',o:"Hello World"},
+{id:"types",t:"Variables and data types",b:["Java is strongly typed: every variable has a declared type. Syntax: <code>type name = value;</code>","<div class=tw><table><tr><th>Type</th><th>Size</th><th>Example</th></tr><tr><td>byte</td><td>1 byte (-128 to 127)</td><td>byte age = 20;</td></tr><tr><td>short</td><td>2 bytes</td><td>short year = 2026;</td></tr><tr><td>int</td><td>4 bytes</td><td>int salary = 35000;</td></tr><tr><td>long</td><td>8 bytes</td><td>long p = 8000000000L;</td></tr><tr><td>float</td><td>4 bytes</td><td>float price = 25.5f;</td></tr><tr><td>double</td><td>8 bytes</td><td>double s = 45678.75;</td></tr><tr><td>char</td><td>2 bytes (Unicode)</td><td>char g = 'A';</td></tr><tr><td>boolean</td><td>true or false</td><td>boolean ok = true;</td></tr></table></div>","A decimal literal is a <code>double</code> by default, so <code>float b = 10.5;</code> is an error. Write <code>10.5f</code>. <code>String</code>, arrays and classes are reference types, not primitives.","Class fields get default values (0, 0.0, false, null). <b>Local variables do not</b>, so you must initialise them before use.","<b>Casting and strings.</b> Widening is automatic (<code>int</code> to <code>double</code>). Narrowing needs a cast: <code>int x = (int) 9.8;</code> gives 9. Join strings with <code>+</code>. Useful methods: <code>length()</code>, <code>charAt(i)</code>, <code>toUpperCase()</code>, <code>equals()</code>."],c:'int a = 7;\ndouble avg = (double) a / 2;   // 3.5\nString s = "Java";\nSystem.out.println(s.length() + " " + s.charAt(0));',o:"4 J"},
+{id:"input",t:"Input and the Math class",b:["<code>Scanner</code> (in <code>java.util</code>) reads from the keyboard: <code>nextInt()</code>, <code>nextDouble()</code>, <code>next()</code> for a word and <code>nextLine()</code> for a whole line.","<code>Math</code> is in <code>java.lang</code> (imported automatically). Its methods are static: <code>abs, max, min, sqrt, pow, round, ceil, floor, random</code>."],c:'import java.util.Scanner;\nclass AreaPeri {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        double r = in.nextDouble();\n        System.out.println("Perimeter = " + 2 * Math.PI * r);\n        System.out.println("Area = " + Math.PI * r * r);\n        in.close();\n    }\n}',o:"(input 1)\nPerimeter = 6.283185307179586\nArea = 3.141592653589793"},
+{id:"flow",t:"Decisions and loops",b:["Same as C++. <code>if / else if / else</code> for decisions, <code>for</code>, <code>while</code> and <code>do-while</code> for loops. Compare Strings with <code>.equals()</code>."],c:'int num = 9;\nif (num % 2 == 0) System.out.println("Even");\nelse System.out.println("Odd");\nfor (int i = 1; i <= 3; i++)\n    System.out.println(num + " x " + i + " = " + num * i);',o:"Odd\n9 x 1 = 9\n9 x 2 = 18\n9 x 3 = 27"},
+{id:"arrays",t:"Arrays",b:["An array holds many values of one type under one name. The first index is 0 and the last is <code>length - 1</code>. The size is fixed once created. Elements default to 0, false or null.","Declare with <code>int[] a;</code>, create with <code>new int[5]</code>, or do both with <code>{...}</code>. Use <code>a.length</code> for the size. A wrong index throws <code>ArrayIndexOutOfBoundsException</code>.","The for-each loop reads every element but can’t change them through the loop variable. A 2D array is an array of arrays: <code>a[row][col]</code>, with <code>a.length</code> rows and <code>a[0].length</code> columns."],c:'int[] m = {85, 90, 78};\nint sum = 0;\nfor (int x : m) sum += x;\nSystem.out.println(sum + " " + (double) sum / m.length);\n\nint[][] g = {{1, 2, 3}, {4, 5, 6}};\nfor (int i = 0; i < g.length; i++) {\n    for (int j = 0; j < g[i].length; j++)\n        System.out.print(g[i][j] + " ");\n    System.out.println();\n}',o:"253 84.33333333333333\n1 2 3 \n4 5 6 "},
+{id:"methods",t:"Methods and scope",b:["A method is reusable code with a return type, name and parameters. Use <code>void</code> for no result. A variable lives only inside the <code>{ }</code> block that declares it. There are two main scopes: class level (fields) and method level (locals)."],c:'static int square(int n) { return n * n; }\n\npublic static void main(String[] args) {\n    System.out.println(square(6));\n}',o:"36"},
+{id:"naming",t:"Naming rules",b:["Java is case sensitive. Classes use PascalCase (<code>StudentDetails</code>). Methods are verbs in camelCase (<code>calculateTotal</code>). Variables are meaningful camelCase (<code>studentAge</code>). Constants are UPPER_CASE with <code>final</code>.","An identifier can’t be a keyword or start with a digit."],c:`final int MAX_STUDENTS = 100;
+class BankAccount { }
+void printReport() { }`},
+{id:"convert",t:"Type conversion",b:["<b>Promotion:</b> byte, short and char become int in expressions. If any operand is long, the result is long. Then float, then double.","<b>Lossy conversion:</b> Java refuses to narrow automatically, so <code>byte r = a + b;</code> and <code>float f = 3.14 * a;</code> are compile errors. Cast explicitly. A value outside the target range wraps around.","A <code>char</code> acts as its Unicode number in arithmetic (<code>'A'</code> is 65)."],c:`byte a = 10, b = 20;
+byte r = (byte)(a + b);
+int n = 130;
+System.out.println((byte) n);
+char ch = 'A';
+System.out.println(ch + 1);
+System.out.println((char)(ch + 1));`,o:"-126\n66\nB"},
+{id:"switch",t:"switch, break, continue",b:["<code>switch</code> picks a case. Each case needs <code>break</code> or execution falls through. <code>continue</code> skips to the next loop pass. A <b>labeled break</b> exits several loops at once."],c:`int day = 3;
+switch (day) {
+    case 1: System.out.println("Mon"); break;
+    case 3: System.out.println("Wed"); break;
+    default: System.out.println("Other");
+}
+outer:
+for (int i = 0; i < 3; i++) {
+    for (int j = 0; j < 100; j++) {
+        if (j == 3) break outer;
+        System.out.print(j + " ");
+    }
+}`,o:"Wed\n0 1 2 "},
+{id:"cmd",t:"Command-line input and Random",b:["Values typed after the class name arrive in <code>args</code> as Strings, so convert them with <code>Integer.parseInt</code>. For random numbers use <code>Math.random()</code> (0.0 to 1.0) or <code>new Random().nextInt(100)</code> from <code>java.util</code>."],c:`class Cmd {
+    public static void main(String[] args) {
+        int x = Integer.parseInt(args[0]);
+        System.out.println(x + 100);
+    }
+}
+// javac Cmd.java
+// java Cmd 10`,o:"110"}]},
+{n:"What is OOP in Java?",i:[
+{id:"classes",t:"Classes and objects",b:["A <b>class</b> is a blueprint holding data (fields) and behaviour (methods). An <b>object</b> is one real instance with its own values. Example: class <code>Student</code>, objects Arun, Anu, Rahul.","<code>new</code> allocates memory and returns a reference. <code>Student s1</code> only declares a reference. No object exists until <code>new Student()</code>. Two objects keep separate field values. Use the dot to reach members.","One <code>.java</code> file may hold many classes, and the compiler writes one <code>.class</code> file for each."],c:'class Student {\n    int rollNo; String name;\n    void display() { System.out.println(rollNo + " " + name); }\n}\nclass Main {\n    public static void main(String[] a) {\n        Student s1 = new Student();\n        s1.rollNo = 101; s1.name = "Arun";\n        s1.display();\n    }\n}',o:"101 Arun"},
+{id:"ctor",t:"Constructors and this",b:["A constructor has the class name, no return type, and runs when you use <code>new</code>. If you write none, Java adds a default one. <code>this</code> means the current object."],c:'class Student {\n    String name; int age;\n    Student(String name, int age) {\n        this.name = name; this.age = age;\n    }\n}\nStudent s = new Student("Anu", 19);'},
+{id:"overload",t:"Method overloading",b:["Overloading means the same method name with different parameter lists in one class (different number, type or order). It is <b>compile-time polymorphism</b>. A different return type alone is not enough and gives a compile error. If there is no exact match, Java’s automatic type conversion picks one.","Constructors can be overloaded too, so you can build an object in different ways."],c:'class Calculator {\n    int add(int a, int b) { return a + b; }\n    int add(int a, int b, int c) { return a + b + c; }\n    double add(double a, double b) { return a + b; }\n}\nCalculator c = new Calculator();\nSystem.out.println(c.add(10, 20));\nSystem.out.println(c.add(5.5, 6.5));',o:"30\n12.0"},
+{id:"inherit",t:"Inheritance",b:["<b>Missing from your slides, so added here.</b> A subclass reuses a superclass with <code>extends</code>. Java allows one parent class. <code>super</code> reaches the parent."],c:'class Animal { void eat() { System.out.println("eats"); } }\nclass Dog extends Animal {\n    void bark() { System.out.println("woof"); }\n}\nDog d = new Dog();\nd.eat(); d.bark();',o:"eats\nwoof"},
+{id:"override",t:"Overriding",b:["<b>Added topic.</b> A subclass can replace a parent method with the same name and parameters. This is <b>run-time polymorphism</b>: the object’s real class decides which version runs. Add <code>@Override</code> so the compiler checks it."],c:'class Shape { void draw() { System.out.println("shape"); } }\nclass Circle extends Shape {\n    @Override void draw() { System.out.println("circle"); }\n}\nShape s = new Circle();\ns.draw();',o:"circle"},
+{id:"encap",t:"Encapsulation and abstraction",b:["<b>Added topic.</b> Encapsulation: make fields <code>private</code> and expose them through getters and setters. Abstraction: show what an object does and hide how, using <code>abstract</code> classes and <code>interface</code>s."],c:'class Account {\n    private double balance;\n    double getBalance() { return balance; }\n    void deposit(double amt) { if (amt > 0) balance += amt; }\n}\ninterface Payable { void pay(double amt); }'},
+{id:"static",t:"static and final",b:["<b>Added topic.</b> A <code>static</code> member belongs to the class, so all objects share one copy and you call it with the class name. <code>final</code> makes a variable a constant, a method not overridable, or a class not extendable."],c:`class Counter {
+    static int count = 0;
+    Counter() { count++; }
+}
+new Counter(); new Counter();
+System.out.println(Counter.count);`,o:"2"},
+{id:"access",t:"Access modifiers and packages",b:["<b>Added topic.</b> <code>private</code>: same class only. Default (none): same package. <code>protected</code>: package and subclasses. <code>public</code>: everywhere.","A package groups classes. Declare it first in the file and bring classes in with <code>import</code>. Java’s own classes live in packages such as <code>java.util</code> and <code>java.io</code>."],c:`package college;
+import java.util.Scanner;
+
+public class Student {
+    private int rollNo;
+    public int getRollNo() { return rollNo; }
+}`},
+{id:"objarray",t:"Array of objects",b:["<code>new Account[2]</code> makes only two empty references. You must create each object with <code>new</code> before using it."],c:`class Account {
+    int no; float bal;
+    void display() { System.out.println(no + " " + bal); }
+}
+Account[] s = new Account[2];
+for (int i = 0; i < s.length; i++) {
+    s[i] = new Account();
+    s[i].no = 100 + i; s[i].bal = 500;
+    s[i].display();
+}`,o:"100 500.0\n101 500.0"},
+{id:"wrapper",t:"Wrapper classes",b:["Wrappers turn primitives into objects: int to <code>Integer</code>, char to <code>Character</code>, double to <code>Double</code>, and so on. Collections such as <code>ArrayList</code> hold only objects. <b>Autoboxing</b> converts a primitive to its wrapper automatically, and <b>unboxing</b> does the reverse. <code>Integer.parseInt(\"123\")</code> turns text into an int."],c:`String s = "50";
+int a = Integer.parseInt(s);
+Integer b = Integer.valueOf(s);
+int c = a + b;
+System.out.println(c);`,o:"100"},
+{id:"exc",t:"Exception handling",b:["<b>Added topic.</b> An exception is a run-time error. Put risky code in <code>try</code>, handle it in <code>catch</code>, and put clean-up in <code>finally</code>, which always runs. <code>throw</code> raises an exception and <code>throws</code> declares one."],c:`try {
+    int[] a = new int[3];
+    a[5] = 1;
+} catch (ArrayIndexOutOfBoundsException e) {
+    System.out.println("Bad index");
+} finally {
+    System.out.println("done");
+}`,o:"Bad index\ndone"}]},
+{n:"Programs for Students",i:[
+{id:"prog1",t:"Common programs",b:["Each of these appears in most first-year exams. Type them in and trace the output by hand."],c:'// Factorial\nint n = 5, f = 1;\nfor (int i = 2; i <= n; i++) f *= i;\n\n// Prime check\nint p = 17; boolean prime = p > 1;\nfor (int i = 2; i * i <= p; i++) if (p % i == 0) prime = false;\n\n// Fibonacci (first 6)\nint a = 0, b = 1;\nfor (int i = 0; i < 6; i++) { System.out.print(a + " "); int t = a + b; a = b; b = t; }\n\n// Palindrome number\nint x = 121, r = 0, t2 = x;\nwhile (t2 > 0) { r = r * 10 + t2 % 10; t2 /= 10; }\nSystem.out.println(r == x);',o:"0 1 1 2 3 5 true"},
+{id:"prog2",t:"Array programs",b:["Largest element and sum of a 2D array, from the slides."],c:'int[] n = {25, 70, 15, 90, 45};\nint big = n[0];\nfor (int i = 1; i < n.length; i++)\n    if (n[i] > big) big = n[i];\nSystem.out.println("Largest = " + big);\n\nint[][] a = {{10,20,30},{40,50,60},{70,80,90}};\nint sum = 0;\nfor (int[] row : a) for (int v : row) sum += v;\nSystem.out.println("Sum = " + sum);',o:"Largest = 90\nSum = 450"},
+{id:"prog3",t:"Grade and pattern",b:["Grade scale from the slides: 90+ A, 80 to 89 B, 70 to 79 C, 60 to 69 D, 50 to 59 E, below 50 F. Then a number triangle with nested loops."],c:`double avg = 84;
+char g = avg >= 90 ? 'A' : avg >= 80 ? 'B' : avg >= 70 ? 'C'
+       : avg >= 60 ? 'D' : avg >= 50 ? 'E' : 'F';
+System.out.println("Grade " + g);
+for (int i = 1; i <= 3; i++) {
+    for (int j = 1; j <= i; j++) System.out.print(j + " ");
+    System.out.println();
+}`,o:"Grade B\n1 \n1 2 \n1 2 3 "}]},
+{n:"Interview Questions",i:[
+{id:"qa",t:"Interview questions",qa:[
+["What is the difference between JDK, JRE and JVM?","The JVM runs bytecode. The JRE is the JVM plus libraries. The JDK is the JRE plus the compiler and tools."],
+["Why is Java platform independent?","The compiler produces bytecode, and each platform has its own JVM to run it."],
+["Why is main static?","So the JVM can call it without creating an object."],
+["Difference between == and equals()?","<code>==</code> compares primitives or references. <code>equals()</code> compares the contents of objects such as Strings."],
+["What is a class and an object?","A class is the blueprint. An object is an instance with its own state."],
+["Does declaring a reference variable create an object?","No. Only <code>new</code> creates the object."],
+["What is method overloading?","Same name, different parameters, in one class. Return type alone can’t differ."],
+["Overloading vs overriding?","Overloading is compile time and in one class. Overriding is run time and in a subclass."],
+["What is a constructor?","A special method with the class name and no return type that initialises a new object."],
+["What is the default value of an int field? Of a local variable?","0 for a field. A local variable has no default and must be initialised."],
+["Can a Java file have many classes?","Yes. Each gets its own .class file, and a public class must match the file name."],
+["Which exception occurs for a bad array index?","ArrayIndexOutOfBoundsException."],
+["Is Java compiled or interpreted?","Both. javac compiles source to bytecode, then the JVM interprets (and JIT-compiles) it."],
+["Why does byte c = a + b give an error?","byte operands are promoted to int, and Java won’t narrow an int to byte without a cast."],
+["What does static mean?","The member belongs to the class and is shared by all objects."],
+["What is a wrapper class? What is autoboxing?","A wrapper turns a primitive into an object (int to Integer). Autoboxing is the automatic conversion between them."],
+["What is the use of finally?","It runs whether or not an exception occurs, so it is used for clean-up."],
+["What is polymorphism?","One name, many behaviours: overloading at compile time, overriding at run time."],
+["What are command-line arguments?","Values passed to main after the class name when you run the program. They arrive as Strings in args."],
+["Can you override a final or static method?","A final method can’t be overridden. A static method is hidden, not overridden."]]}]},
+{n:"BCA Notes",i:[
+{id:"notes",t:"Revision notes",b:["<div class=tw><table><tr><th>Math method</th><th>Result</th></tr><tr><td>Math.pow(2,3)</td><td>8.0</td></tr><tr><td>Math.sqrt(25)</td><td>5.0</td></tr><tr><td>Math.round(4.6)</td><td>5</td></tr><tr><td>Math.ceil(4.2)</td><td>5.0</td></tr><tr><td>Math.floor(4.8)</td><td>4.0</td></tr><tr><td>Math.abs(-5)</td><td>5</td></tr></table></div>","<b>Execution:</b> .java, then javac, then .class bytecode, then JVM, then output.","<b>Remember:</b> decimals are double by default. Arrays are fixed in size. Local variables have no default. A class is a blueprint and an object is an instance. Overloading is compile time and overriding is run time.","<b>Identifiers and comments:</b> an identifier names a variable, method or class and can’t be a keyword or start with a digit. Comments: <code>//</code> single line, <code>/* */</code> multi-line, <code>/** */</code> documentation.","<b>Compiled and interpreted:</b> javac checks syntax and writes bytecode, then the JVM runs it. <b>JDK = JRE + tools. JRE = JVM + libraries.</b>","<b>Wrappers:</b> int Integer, short Short, long Long, byte Byte, char Character, float Float, double Double.","<b>Access:</b> private (class), default (package), protected (package and subclasses), public (all)."]}]},
+{n:"Practical Examples",i:[
+{id:"lab1",t:"Overloaded lab programs",b:["From the overloading slides. Try the other lab tasks too: <code>AreaCalculator</code> (square, rectangle, circle) and <code>InterestCalculator</code> (principal, rate, optional time)."],c:'class ElectricityBill {\n    final double RATE = 5.0;\n    double calculateBill(int u) { return u * RATE; }\n    double calculateBill(int u, double r) { return u * r; }\n    double calculateBill(int u, double r, double fixed) { return u * r + fixed; }\n}\nElectricityBill b = new ElectricityBill();\nSystem.out.println(b.calculateBill(100));\nSystem.out.println(b.calculateBill(200, 7.0, 50.0));',o:"500.0\n1450.0"},
+{id:"lab2",t:"Class lab: Rectangle",b:["Create the class, set <code>length</code> and <code>breadth</code>, then call both methods."],c:'class Rectangle {\n    int length, breadth;\n    void area() { System.out.println("Area = " + length * breadth); }\n    void perimeter() { System.out.println("Perimeter = " + 2 * (length + breadth)); }\n}\nRectangle r = new Rectangle();\nr.length = 10; r.breadth = 5;\nr.area(); r.perimeter();',o:"Area = 50\nPerimeter = 30"},
+{id:"lab3",t:"Practice questions",b:["Sum, difference, product, quotient and remainder of two numbers.","Average of three numbers read with Scanner.","Read marks of 5 subjects into an array: total, average, highest, lowest.","Count even and odd elements; search a number; print an array in reverse; sort; insert an element.","Student class with accept() and display() for register number and name.","Day name from 1 to 7 using switch; a calculator using switch on + - * /.","Student name and 5 marks: total, average and grade.","Factorial with a while loop; positive, negative or zero; largest of three numbers.","Patterns: 5 4 3 2 1 shrinking, and 1 to 5 growing triangles.","A Stack class with push() and pop() on an array, with overflow and underflow messages."]},
+{id:"lab4",t:"Bank account lab",b:["From the slides: a <code>Customer</code> class and a <code>BankAccount</code> class that holds a Customer. This is the has-a relationship: one object is a field inside another."],c:`class Customer {
+    int id; String name;
+    Customer(int id, String name) { this.id = id; this.name = name; }
+}
+class BankAccount {
+    Customer c; double balance;
+    BankAccount(Customer c, double b) { this.c = c; balance = b; }
+    void display() { System.out.println(c.name + ": " + balance); }
+}
+new BankAccount(new Customer(1, "Anu"), 2500).display();`,o:"Anu: 2500.0"}]}];
+var tabs=document.getElementById("tabs"),nav=document.getElementById("nav"),main=document.getElementById("main");
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e}
+function show(){
+var id=location.hash.slice(1),si=0,ii=0;
+S.forEach(function(s,a){s.i.forEach(function(x,b){if(x.id===id){si=a;ii=b}})});
+var sec=S[si],x=sec.i[ii];
+tabs.innerHTML="";S.forEach(function(s,a){var l=el("a");l.href="#"+s.i[0].id;l.textContent=s.n;if(a===si)l.setAttribute("aria-current","true");tabs.appendChild(l)});
+nav.innerHTML="";sec.i.forEach(function(y){var l=el("a");l.href="#"+y.id;l.textContent=y.t;if(y===x)l.setAttribute("aria-current","page");nav.appendChild(l)});
+main.innerHTML="";main.appendChild(el("h2","",x.t));
+(x.b||[]).forEach(function(t){main.appendChild(el("p","",t))});
+(x.qa||[]).forEach(function(q){var d=el("details","","<summary></summary><p>"+q[1]+"</p>");d.firstChild.textContent=q[0];main.appendChild(d)});
+if(x.c){var p=el("pre");p.textContent=x.c;main.appendChild(p)}
+if(x.o){var o=el("div","out");o.textContent="Output:\n"+x.o;main.appendChild(o)}
+window.scrollTo(0,0)}
+window.addEventListener("hashchange",show);show();
+</script>
+</body>
+</html>
